@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German A1 Grammar Learner</title>
+    <style>
+        :root {
+            --color-primary: #2c5aa0;
+            --color-primary-hover: #1e3f73;
+            --color-accent: #27ae60;
+            --color-accent-hover: #1e8449;
+            --color-warning: #e74c3c;
+            --color-success: #27ae60;
+            --color-bg-main: #f5f7fa;
+            --color-bg-card: #ffffff;
+            --color-text-primary: #2c3e50;
+            --color-text-secondary: #7f8c8d;
+            --color-border: #ecf0f1;
+            --color-tab-inactive: #bdc3c7;
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --radius: 8px;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-bg-main);
+            color: var(--color-text-primary);
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1a3a5c 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-md);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: var(--spacing-lg);
+            background-color: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            padding: var(--spacing-md) 0;
+        }
+
+        .menu-item {
+            padding: var(--spacing-md) var(--spacing-lg);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: #f1c40f;
+        }
+
+        .menu-item.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left-color: #f1c40f;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--spacing-lg);
+        }
+
+        /* Topic Tabs */
+        .topic-tabs {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 2px solid var(--color-border);
+            overflow-x: auto;
+            padding-bottom: var(--spacing-md);
+        }
+
+        .topic-tab {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .topic-tab:hover {
+            color: var(--color-primary);
+        }
+
+        .topic-tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        /* Study Page */
+        .study-content {
+            display: none;
+        }
+
+        .study-content.active {
+            display: block;
+        }
+
+        .concept-card {
+            background-color: var(--color-bg-card);
+            border-radius: var(--radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .concept-card h3 {
+            margin-top: 0;
+            color: var(--color-primary);
+            font-size: 18px;
+        }
+
+        .concept-section {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .concept-section h4 {
+            color: var(--color-primary);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .concept-section:first-child h4 {
+            margin-top: 0;
+        }
+
+        .example {
+            background-color: #f0f4f8;
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            margin-bottom: var(--spacing-sm);
+            font-size: 14px;
+            border-left: 3px solid var(--color-accent);
+        }
+
+        .example-de {
+            font-style: italic;
+            color: var(--color-primary);
+            margin-bottom: 4px;
+        }
+
+        .example-en {
+            color: var(--color-text-secondary);
+            font-size: 13px;
+        }
+
+        /* Practice Page */
+        .practice-content {
+            display: none;
+        }
+
+        .practice-content.active {
+            display: block;
+        }
+
+        .question-card {
+            background-color: var(--color-bg-card);
+            border-radius: var(--radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .question-number {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .question-type-label {
+            display: inline-block;
+            background-color: #e8f4f8;
+            color: var(--color-primary);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .option {
+            padding: var(--spacing-md);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: var(--color-bg-card);
+            text-align: left;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: var(--color-primary);
+            background-color: #f0f4f8;
+        }
+
+        .option.selected {
+            border-color: var(--color-primary);
+            background-color: #e3f2fd;
+        }
+
+        .option.correct {
+            border-color: var(--color-success);
+            background-color: #f1f8f6;
+        }
+
+        .option.incorrect {
+            border-color: var(--color-warning);
+            background-color: #fdf1f0;
+        }
+
+        .option.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .match-item {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .match-left, .match-right {
+            flex: 1;
+            padding: var(--spacing-md);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .match-right {
+            cursor: pointer;
+        }
+
+        .match-left.selected, .match-right.selected {
+            background-color: #e3f2fd;
+            border-color: var(--color-primary);
+        }
+
+        .fillblank-input {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+
+        .fillblank-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+
+        .sentence-words {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            background-color: #f9f9f9;
+            border-radius: var(--radius);
+            min-height: 50px;
+        }
+
+        .word-chip {
+            padding: 8px 12px;
+            background-color: var(--color-bg-card);
+            border: 2px solid var(--color-border);
+            border-radius: 20px;
+            cursor: move;
+            user-select: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .word-chip:hover {
+            border-color: var(--color-primary);
+            background-color: #e3f2fd;
+        }
+
+        .word-chip.placed {
+            opacity: 0.6;
+        }
+
+        .word-options {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+            padding: var(--spacing-md);
+            background-color: #f9f9f9;
+            border-radius: var(--radius);
+            border: 2px dashed var(--color-border);
+        }
+
+        .feedback {
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            margin-top: var(--spacing-md);
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background-color: #f1f8f6;
+            border-left: 4px solid var(--color-success);
+            color: #27ae60;
+        }
+
+        .feedback.incorrect {
+            background-color: #fdf1f0;
+            border-left: 4px solid var(--color-warning);
+            color: #c0142f;
+        }
+
+        .feedback-title {
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            font-size: 14px;
+        }
+
+        .feedback-text {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .feedback-explanation {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: var(--spacing-md);
+            border-radius: 4px;
+            margin-top: var(--spacing-sm);
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        button {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-tab-inactive);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #95a5a6;
+        }
+
+        .btn-check {
+            background-color: var(--color-accent);
+            color: white;
+        }
+
+        .btn-check:hover {
+            background-color: var(--color-accent-hover);
+        }
+
+        .btn-check:disabled {
+            background-color: var(--color-tab-inactive);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Progress */
+        .progress-bar {
+            height: 4px;
+            background-color: var(--color-border);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+        }
+
+        /* Results */
+        .results-container {
+            background-color: var(--color-bg-card);
+            border-radius: var(--radius);
+            padding: var(--spacing-xl);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .results-score {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .results-message {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .results-details {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                max-height: 100px;
+            }
+
+            .sidebar-menu {
+                grid-column: 1 / -1;
+                display: flex;
+                padding: 0;
+            }
+
+            .menu-item {
+                flex: 1;
+                text-align: center;
+                padding: var(--spacing-md) var(--spacing-sm);
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+
+            .menu-item.active {
+                border-bottom-color: #f1c40f;
+                border-left: none;
+            }
+
+            .menu-item:hover {
+                border-left: none;
+                border-bottom-color: #f1c40f;
+            }
+
+            .main-content {
+                order: 2;
+            }
+
+            .content-area {
+                padding: var(--spacing-md);
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topic-tabs {
+                overflow-x: auto;
+                padding-bottom: var(--spacing-sm);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                grid-template-columns: 1fr 1fr;
+                height: auto;
+            }
+
+            .sidebar-header {
+                grid-column: 1 / -1;
+                padding: var(--spacing-md);
+            }
+
+            .sidebar-header h1 {
+                font-size: 16px;
+            }
+
+            .content-area {
+                padding: var(--spacing-md);
+            }
+
+            .concept-card {
+                padding: var(--spacing-md);
+            }
+
+            .question-card {
+                padding: var(--spacing-md);
+            }
+
+            .results-container {
+                padding: var(--spacing-lg);
+            }
+
+            .results-score {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>📚 Learn German</h1>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-page="study">📖 Study</div>
+                <div class="menu-item" data-page="practice">✏️ Practice</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-area">
+                <!-- Study Page -->
+                <div class="study-content active">
+                    <div class="topic-tabs" id="studyTabs"></div>
+                    <div id="studyContent"></div>
+                </div>
+
+                <!-- Practice Page -->
+                <div class="practice-content">
+                    <div class="progress-text" id="progressText"></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="topic-tabs" id="practiceTabs"></div>
+                    <div id="practiceContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Structure
+        const grammarTopics = {
+            sentenceStructure: {
+                name: 'Sentence Structure',
+                concepts: [
+                    {
+                        title: 'Basic SVO Word Order',
+                        definition: 'German follows Subject-Verb-Object (SVO) word order, similar to English. The subject performs the action, the verb is the action, and the object receives the action.',
+                        rules: [
+                            { rule: 'Simple declarative sentences follow SVO order', examples: [
+                                { de: 'Ich lerne Deutsch.', en: 'I learn German.' },
+                                { de: 'Er trinkt Wasser.', en: 'He drinks water.' },
+                                { de: 'Das Mädchen spielt Tennis.', en: 'The girl plays tennis.' }
+                            ]},
+                            { rule: 'The verb is always in the second position in main clauses', examples: [
+                                { de: 'Jeden Tag gehe ich zur Schule.', en: 'Every day I go to school.' },
+                                { de: 'Heute esse ich Obst.', en: 'Today I eat fruit.' }
+                            ]}
+                        ],
+                        exceptions: [
+                            { exception: 'Questions invert the subject and verb (V-S order)', reason: 'Questions require inversion of subject and verb', examples: [
+                                { de: 'Lernst du Deutsch?', en: 'Do you learn German?' },
+                                { de: 'Trinkt er Wasser?', en: 'Does he drink water?' }
+                            ]},
+                            { exception: 'Negative sentences with \"nicht\" place the negation before the object', reason: 'Negation of the action occurs before the object', examples: [
+                                { de: 'Ich lerne nicht Deutsch.', en: 'I do not learn German.' },
+                                { de: 'Er trinkt nicht Wasser.', en: 'He does not drink water.' }
+                            ]}
+                        ]
+                    }
+                ]
+            },
+            nounsArticles: {
+                name: 'Nouns & Articles',
+                concepts: [
+                    {
+                        title: 'Definite and Indefinite Articles',
+                        definition: 'German nouns are always capitalized and use articles. Definite articles (der, die, das - \"the\") refer to specific nouns, while indefinite articles (ein, eine - \"a\") refer to non-specific nouns.',
+                        rules: [
+                            { rule: 'Definite articles change by gender: der (masculine), die (feminine), das (neuter)', examples: [
+                                { de: 'der Mann (the man)', en: 'masculine' },
+                                { de: 'die Frau (the woman)', en: 'feminine' },
+                                { de: 'das Kind (the child)', en: 'neuter' }
+                            ]},
+                            { rule: 'Indefinite articles: ein (masculine/neuter), eine (feminine)', examples: [
+                                { de: 'ein Mann (a man)', en: 'masculine' },
+                                { de: 'eine Frau (a woman)', en: 'feminine' },
+                                { de: 'ein Kind (a child)', en: 'neuter' }
+                            ]},
+                            { rule: 'All nouns must have an article (definite, indefinite, or no article \"kein\")', examples: [
+                                { de: 'Der Hund ist groß.', en: 'The dog is large.' },
+                                { de: 'Ich habe eine Katze.', en: 'I have a cat.' }
+                            ]}
+                        ],
+                        exceptions: [
+                            { exception: 'Plural nouns use \"die\" for all genders', reason: 'Plural form neutralizes gender distinctions', examples: [
+                                { de: 'die Männer (the men)', en: 'plural form' },
+                                { de: 'die Frauen (the women)', en: 'plural form' },
+                                { de: 'die Kinder (the children)', en: 'plural form' }
+                            ]},
+                            { exception: 'Some nouns are used without articles in specific contexts', reason: 'Abstract nouns or when referring to professions/nationalities', examples: [
+                                { de: 'Ich bin Lehrer. (I am teacher)', en: 'profession without article' },
+                                { de: 'Musik ist schön. (Music is beautiful)', en: 'abstract noun' }
+                            ]}
+                        ]
+                    }
+                ]
+            },
+            pronouns: {
+                name: 'Pronouns',
+                concepts: [
+                    {
+                        title: 'Personal Pronouns - Nominative Case',
+                        definition: 'Personal pronouns replace nouns as subjects. In nominative case, they perform the action in the sentence.',
+                        rules: [
+                            { rule: 'Personal pronouns in nominative: ich, du, er, sie, es, wir, ihr, sie/Sie', examples: [
+                                { de: 'Ich bin Schüler. (I am a student)', en: 'ich = I' },
+                                { de: 'Du lernst Deutsch. (You learn German)', en: 'du = you (informal singular)' },
+                                { de: 'Er spielt Fußball. (He plays football)', en: 'er = he' }
+                            ]},
+                            { rule: 'Sie (capitalized) is the formal \"you\" for one or more people', examples: [
+                                { de: 'Sie sprechen Englisch. (You speak English)', en: 'formal singular or plural' }
+                            ]},
+                            { rule: 'es is used for neuter nouns and impersonal expressions', examples: [
+                                { de: 'Das Kind ist klein. Es spielt. (The child is small. It plays)', en: 'neuter pronoun' },
+                                { de: 'Es schneit. (It snows)', en: 'impersonal expression' }
+                            ]}
+                        ],
+                        exceptions: []
+                    }
+                ]
+            },
+            verbsPresentTense: {
+                name: 'Verbs (Present Tense)',
+                concepts: [
+                    {
+                        title: 'Regular Verb Conjugation',
+                        definition: 'Regular verbs in the present tense follow predictable patterns. Remove the -en from the infinitive and add appropriate endings for each pronoun.',
+                        rules: [
+                            { rule: 'Verb stem + personal ending: -e, -st, -t, -en, -t, -en', examples: [
+                                { de: 'lernen (to learn) - Ich lerne, Du lernst, Er lernt, Wir lernen, Ihr lernt, Sie lernen', en: 'regular pattern' }
+                            ]},
+                            { rule: 'Verbs ending in -d or -t add an extra -e before the ending for easier pronunciation', examples: [
+                                { de: 'arbeiten (to work) - Ich arbeite, Du arbeitest, Er arbeitet', en: 'extra -e added' }
+                            ]},
+                            { rule: 'Most verbs follow this pattern predictably', examples: [
+                                { de: 'spielen, machen, wohnen, trinken, essen', en: 'examples of regular verbs' }
+                            ]}
+                        ],
+                        exceptions: [
+                            { exception: 'Irregular verbs (sein, haben, werden) have special conjugations', reason: 'These are high-frequency verbs with historical irregular patterns', examples: [
+                                { de: 'sein (to be) - Ich bin, Du bist, Er ist, Wir sind, Ihr seid, Sie sind', en: 'completely irregular' },
+                                { de: 'haben (to have) - Ich habe, Du hast, Er hat, Wir haben, Ihr habt, Sie haben', en: 'irregular' }
+                            ]},
+                            { exception: 'Vowel-changing verbs (e→i, e→ie, a→ä) change the stem vowel for some pronouns', reason: 'Sound change pattern in certain verb types', examples: [
+                                { de: 'sprechen (to speak) - Ich spreche, Du sprichst, Er spricht, Wir sprechen', en: 'e changes to i' },
+                                { de: 'sehen (to see) - Ich sehe, Du siehst, Er sieht, Wir sehen', en: 'e changes to ie' }
+                            ]}
+                        ]
+                    }
+                ]
+            },
+            negation: {
+                name: 'Negation',
+                concepts: [
+                    {
+                        title: 'Negation with \"nicht\" and \"kein\"',
+                        definition: 'German uses \"nicht\" (not) and \"kein\" (no/not a) to negate sentences. \"Nicht\" negates verbs and the whole sentence, while \"kein\" negates nouns.',
+                        rules: [
+                            { rule: 'Use \"nicht\" to negate the verb or entire sentence - place \"nicht\" at the end or before the main element', examples: [
+                                { de: 'Ich lerne nicht. (I do not learn)', en: 'negates the verb' },
+                                { de: 'Ich trinke nicht Wasser. (I do not drink water)', en: 'negates the object' }
+                            ]},
+                            { rule: 'Use \"kein\" to negate indefinite nouns or to say \"not a/not any\"', examples: [
+                                { de: 'Ich habe kein Buch. (I have no book / I don\'t have a book)', en: 'kein replaces ein' },
+                                { de: 'Das ist keine Katze. (That is not a cat)', en: 'negates indefinite noun' }
+                            ]},
+                            { rule: 'Kein must agree with the noun in gender and case (kein, keine)', examples: [
+                                { de: 'kein Mann, keine Frau, kein Kind, keine Menschen', en: 'kein changes by gender' }
+                            ]}
+                        ],
+                        exceptions: [
+                            { exception: 'When the noun is definite (has \"der/die/das\"), use \"nicht\" instead of \"kein\"', reason: 'Kein only works with indefinite articles; definite articles require \"nicht\"', examples: [
+                                { de: 'Ich sehe den Mann nicht. (I do not see the man)', en: 'definite noun requires nicht' },
+                                { de: 'Ich sehe einen Mann nicht. (I do not see a man)', en: 'indefinite noun - can use kein or nicht' }
+                            ]}
+                        ]
+                    }
+                ]
+            },
+            accusativeCase: {
+                name: 'Accusative Case',
+                concepts: [
+                    {
+                        title: 'Accusative Case - Direct Object',
+                        definition: 'The accusative case marks the direct object of a sentence (the noun receiving the action). Only the masculine article changes from nominative.',
+                        rules: [
+                            { rule: 'Accusative articles: den (masc.), die (fem.), das (neut.), die (plural) - only masculine changes', examples: [
+                                { de: 'Der Mann → Den Mann (the man)', en: 'masculine changes from der to den' },
+                                { de: 'Die Frau → Die Frau (the woman)', en: 'feminine stays die' },
+                                { de: 'Das Kind → Das Kind (the child)', en: 'neuter stays das' }
+                            ]},
+                            { rule: 'Accusative marks the direct object - ask \"Wen?\" (whom?) or \"Was?\" (what?)', examples: [
+                                { de: 'Ich sehe den Mann. (I see the man) - Wen sehe ich? Den Mann.', en: 'den Mann is direct object' },
+                                { de: 'Sie isst das Obst. (She eats the fruit) - Was isst sie? Das Obst.', en: 'das Obst is direct object' }
+                            ]},
+                            { rule: 'Indefinite accusative: einen (masc.), eine (fem.), ein (neut.) - only masculine adds -en', examples: [
+                                { de: 'einen Mann, eine Frau, ein Kind', en: 'only masculine changes' }
+                            ]}
+                        ],
+                        exceptions: [
+                            { exception: 'Feminine and neuter nouns look the same in accusative and nominative', reason: 'Historical language development - only masculine singular was affected', examples: [
+                                { de: 'Nominative: die Frau, das Auto | Accusative: die Frau, das Auto', en: 'no change in form' }
+                            ]}
+                        ]
+                    }
+                ]
+            },
+            dativeCase: {
+                name: 'Dative Case (Basics)',
+                concepts: [
+                    {
+                        title: 'Dative Case - Indirect Object',
+                        definition: 'The dative case marks the indirect object (to whom/for whom the action is done). All articles change in dative case.',
+                        rules: [
+                            { rule: 'Dative articles: dem (masc.), der (fem.), dem (neut.), den (plural) - all change', examples: [
+                                { de: 'Der Mann → Dem Mann (the man)', en: 'masculine changes' },
+                                { de: 'Die Frau → Der Frau (the woman)', en: 'feminine changes' },
+                                { de: 'Das Kind → Dem Kind (the child)', en: 'neuter changes' }
+                            ]},
+                            { rule: 'Dative marks the indirect object - ask \"Wem?\" (to whom?)', examples: [
+                                { de: 'Ich gebe dem Mann das Buch. (I give the man the book) - Wem gebe ich das Buch? Dem Mann.', en: 'dem Mann is indirect object' }
+                            ]},
+                            { rule: 'Indefinite dative: einem (masc.), einer (fem.), einem (neut.)', examples: [
+                                { de: 'Ich helfe einem Schüler. (I help a student)', en: 'einem is dative' }
+                            ]},
+                            { rule: 'Typical word order: Subject - Verb - Dative (indirect) - Accusative (direct)', examples: [
+                                { de: 'Die Mutter gibt der Tochter einen Apfel. (Mother gives daughter an apple)', en: 'der Tochter (dat.) - einen Apfel (acc.)' }
+                            ]}
+                        ],
+                        exceptions: []
+                    }
+                ]
+            },
+            prepositions: {
+                name: 'Prepositions',
+                concepts: [
+                    {
+                        title: 'Prepositions and Cases',
+                        definition: 'Prepositions are words that show relationships between nouns and other words. In German, prepositions require specific cases (accusative or dative).',
+                        rules: [
+                            { rule: 'Accusative prepositions: für (for), durch (through), gegen (against), ohne (without), um (around)', examples: [
+                                { de: 'Das ist für den Mann. (This is for the man)', en: 'für + accusative' },
+                                { de: 'Wir gehen durch die Stadt. (We walk through the city)', en: 'durch + accusative' }
+                            ]},
+                            { rule: 'Dative prepositions: mit (with), von (from), zu (to), bei (at/by), nach (after/to), seit (since)', examples: [
+                                { de: 'Ich gehe mit dem Freund. (I go with the friend)', en: 'mit + dative' },
+                                { de: 'Das ist von meinem Vater. (This is from my father)', en: 'von + dative' }
+                            ]},
+                            { rule: 'Two-way prepositions (in, auf, über, unter, vor, hinter, neben, zwischen) take accusative for movement or dative for location', examples: [
+                                { de: 'Ich gehe in die Schule. (I go into the school) - movement → accusative', en: 'in + die Schule (acc.)' },
+                                { de: 'Ich bin in der Schule. (I am in the school) - location → dative', en: 'in der Schule (dat.)' }
+                            ]}
+                        ],
+                        exceptions: []
+                    }
+                ]
+            },
+            modalVerbs: {
+                name: 'Modal Verbs',
+                concepts: [
+                    {
+                        title: 'Modal Verbs (können, müssen, wollen, mögen, sollen, dürfen)',
+                        definition: 'Modal verbs modify other verbs to express ability, necessity, desire, permission, and obligation. The main verb stays in the infinitive at the end of the sentence.',
+                        rules: [
+                            { rule: 'Modal verb structure: Subject + Modal Verb (conjugated) + ... + Main Verb (infinitive)', examples: [
+                                { de: 'Ich kann Deutsch sprechen. (I can speak German)', en: 'kann is conjugated, sprechen is infinitive' },
+                                { de: 'Du musst heute arbeiten. (You must work today)', en: 'musst is conjugated, arbeiten is infinitive' }
+                            ]},
+                            { rule: 'können (can) expresses ability', examples: [
+                                { de: 'Ich kann Englisch sprechen. (I can speak English)', en: 'expresses ability' }
+                            ]},
+                            { rule: 'müssen (must) expresses necessity/obligation', examples: [
+                                { de: 'Wir müssen zur Schule gehen. (We must go to school)', en: 'expresses necessity' }
+                            ]},
+                            { rule: 'wollen (want to) expresses desire', examples: [
+                                { de: 'Sie wollen ein Eis essen. (They want to eat ice cream)', en: 'expresses desire' }
+                            ]}
+                        ],
+                        exceptions: [
+                            { exception: 'Modal verbs are conjugated irregularly in present tense', reason: 'High-frequency verbs with historical irregular patterns', examples: [
+                                { de: 'ich kann, du kannst, er kann, wir können, ihr könnt, sie können', en: 'können conjugation' }
+                            ]}
+                        ]
+                    }
+                ]
+            },
+            separableVerbs: {
+                name: 'Separable Verbs',
+                concepts: [
+                    {
+                        title: 'Separable Prefix Verbs',
+                        definition: 'Some German verbs have prefixes (like an-, auf-, mit-, vor-, zurück-) that separate from the verb root in conjugated sentences. The prefix moves to the end.',
+                        rules: [
+                            { rule: 'Separable prefix + verb root = infinitive form (e.g., anrufen)', examples: [
+                                { de: 'anrufen (to call) - Ich rufe dich an. (I call you)', en: 'prefix \"an\" separates and moves to end' }
+                            ]},
+                            { rule: 'In present tense, the prefix moves to the END of the sentence', examples: [
+                                { de: 'Ich rufe meinen Freund an. (I call my friend)', en: '\"an\" moves to the end' },
+                                { de: 'Sie macht die Tür auf. (She opens the door)', en: '\"auf\" moves to the end' }
+                            ]},
+                            { rule: 'Common separable verbs: aufstehen (to get up), anrufen (to call), einkaufen (to shop), mitbringen (to bring along)', examples: [
+                                { de: 'Ich stehe um 7 Uhr auf. (I get up at 7 o\'clock)', en: 'aufstehen' },
+                                { de: 'Bitte bring dein Buch mit! (Please bring your book along)', en: 'mitbringen' }
+                            ]}
+                        ],
+                        exceptions: []
+                    }
+                ]
+            },
+            adjectivesBasic: {
+                name: 'Adjectives (Basic)',
+                concepts: [
+                    {
+                        title: 'Adjective Placement and Basics',
+                        definition: 'Adjectives describe nouns and always come BEFORE the noun in German. Attributive adjectives (before nouns) stay simple at A1 level (no complex endings yet).',
+                        rules: [
+                            { rule: 'Adjectives come before the noun they modify', examples: [
+                                { de: 'ein großes Haus (a big house)', en: 'großes comes before Haus' },
+                                { de: 'die rote Blume (the red flower)', en: 'rote comes before Blume' }
+                            ]},
+                            { rule: 'Predicative adjectives (after verbs like \"sein\") have no additional endings', examples: [
+                                { de: 'Das Haus ist groß. (The house is big)', en: 'groß has no extra ending' },
+                                { de: 'Die Blume ist rot. (The flower is red)', en: 'rot has no extra ending' }
+                            ]},
+                            { rule: 'Common adjectives: groß (big), klein (small), neu (new), alt (old), schön (beautiful), schlecht (bad), gut (good)', examples: [
+                                { de: 'ein neues Auto (a new car)', en: 'neue is adjective' },
+                                { de: 'ein altes Buch (an old book)', en: 'altes is adjective' }
+                            ]}
+                        ],
+                        exceptions: []
+                    }
+                ]
+            },
+            perfectTense: {
+                name: 'Perfect Tense (Intro)',
+                concepts: [
+                    {
+                        title: 'Perfect Tense - Introduction',
+                        definition: 'The perfect tense (Perfekt) describes completed past actions. It uses \"haben\" or \"sein\" as auxiliary verb + past participle (Partizip II).',
+                        rules: [
+                            { rule: 'Perfect tense structure: Subject + haben/sein (conjugated) + Main Verb (past participle)', examples: [
+                                { de: 'Ich habe ein Buch gelesen. (I have read a book)', en: 'habe + gelesen (past participle)' },
+                                { de: 'Wir sind nach Berlin gefahren. (We have driven to Berlin)', en: 'sind + gefahren' }
+                            ]},
+                            { rule: 'Regular verbs: past participle = ge + verb stem + t (e.g., spielen → gespielt)', examples: [
+                                { de: 'Ich habe Fußball gespielt. (I have played football)', en: 'spielen → gespielt' }
+                            ]},
+                            { rule: 'Use \"haben\" with most verbs (transitive verbs)', examples: [
+                                { de: 'Ich habe Deutsch gelernt. (I have learned German)', en: 'habe + gelernt' }
+                            ]},
+                            { rule: 'Use \"sein\" with movement verbs (gehen, fahren, fliegen) and verbs of change (werden)', examples: [
+                                { de: 'Ich bin nach Hause gegangen. (I have gone home)', en: 'sein + gegangen' }
+                            ]}
+                        ],
+                        exceptions: []
+                    }
+                ]
+            },
+            timeDates: {
+                name: 'Time & Dates',
+                concepts: [
+                    {
+                        title: 'Telling Time and Dates in German',
+                        definition: 'Time and dates in German have specific vocabulary and structures. Days, months, and time expressions follow standard patterns.',
+                        rules: [
+                            { rule: 'Telling time: Es ist + number + Uhr (It is ... o\'clock)', examples: [
+                                { de: 'Es ist neun Uhr. (It is nine o\'clock)', en: 'basic time' },
+                                { de: 'Es ist 14:30 / Es ist halb drei. (It is 2:30 PM / half past two)', en: 'afternoon time' }
+                            ]},
+                            { rule: 'Days of the week (Wochentage): Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag', examples: [
+                                { de: 'Ich arbeite am Montag. (I work on Monday)', en: 'day of week with \"am\"' }
+                            ]},
+                            { rule: 'Months (Monate): Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember', examples: [
+                                { de: 'Mein Geburtstag ist im März. (My birthday is in March)', en: 'month with \"im\"' }
+                            ]},
+                            { rule: 'Dates: Der erste (the 1st), der zweite (the 2nd), der dritte (the 3rd), etc.', examples: [
+                                { de: 'Heute ist der 15. September. (Today is September 15th)', en: 'date format' }
+                            ]}
+                        ],
+                        exceptions: []
+                    }
+                ]
+            },
+            everydayCommunication: {
+                name: 'Everyday Communication',
+                concepts: [
+                    {
+                        title: 'Common Phrases and Social Grammar',
+                        definition: 'A1 learners need basic phrases for introductions, questions, politeness, and daily interactions. These are functional grammar patterns.',
+                        rules: [
+                            { rule: 'Greetings and politeness: Hallo, Guten Morgen, Wie geht es dir?, Danke, Bitte, Entschuldigung', examples: [
+                                { de: 'Hallo! Wie geht es dir? (Hello! How are you?)', en: 'basic greeting' },
+                                { de: 'Danke, gut. (Thanks, good)', en: 'response' }
+                            ]},
+                            { rule: 'Questions with \"Wie, Wo, Wer, Was, Wann\": Wo wohnst du? (Where do you live?), Wer bist du? (Who are you?)', examples: [
+                                { de: 'Wie heißt du? (What is your name?)', en: 'wie question' },
+                                { de: 'Wo wohnst du? (Where do you live?)', en: 'wo question' }
+                            ]},
+                            { rule: 'Expressing likes/dislikes: Ich mag... (I like...), Ich mag nicht... (I don\'t like...)', examples: [
+                                { de: 'Ich mag Musik. (I like music)', en: 'likes' },
+                                { de: 'Ich mag Spinat nicht. (I don\'t like spinach)', en: 'dislikes' }
+                            ]},
+                            { rule: 'Numbers 0-100: null, eins, zwei, drei... zwanzig, dreißig... hundert', examples: [
+                                { de: 'Ich bin 16 Jahre alt. (I am 16 years old)', en: 'numbers in sentences' }
+                            ]}
+                        ],
+                        exceptions: []
+                    }
+                ]
+            }
+        };
+
+        // Practice Questions
+        const practiceQuestions = {
+            sentenceStructure: [
+                {
+                    type: 'multipleChoice',
+                    question: 'Which is the correct word order for this sentence? \"I drink water.\"',
+                    german: 'Ich trinke Wasser.',
+                    options: [
+                        { text: 'Ich trinke Wasser.', correct: true },
+                        { text: 'Trinke ich Wasser.', correct: false },
+                        { text: 'Wasser trinke ich.', correct: false },
+                        { text: 'Trinke Wasser ich.', correct: false }
+                    ],
+                    explanation: 'German follows Subject-Verb-Object (SVO) order in declarative sentences. \"Ich\" (subject) - \"trinke\" (verb) - \"Wasser\" (object).'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'What is the correct question form? \"Do you learn German?\"',
+                    german: 'Lernst du Deutsch?',
+                    options: [
+                        { text: 'Lernst du Deutsch?', correct: true },
+                        { text: 'Du lernst Deutsch?', correct: false },
+                        { text: 'Deutsch du lernst?', correct: false },
+                        { text: 'Lernst Deutsch du?', correct: false }
+                    ],
+                    explanation: 'In yes/no questions, the verb moves to the first position (V-S-O order). The subject \"du\" follows the verb \"lernst\".'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete the sentence: \"__ spiele Fußball.\" (I play football)',
+                    sentence: '__ spiele Fußball.',
+                    answer: 'Ich',
+                    options: ['Du', 'Ich', 'Er', 'Sie'],
+                    explanation: 'The subject \"I\" in German is \"Ich\". This maintains the SVO word order with \"spiele\" (play) as the verb and \"Fußball\" (football) as the object.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which sentence correctly uses negation?',
+                    options: [
+                        { text: 'Ich lerne nicht Deutsch.', correct: true },
+                        { text: 'Ich nicht lerne Deutsch.', correct: false },
+                        { text: 'Lerne ich nicht Deutsch.', correct: false },
+                        { text: 'Ich lerne Deutsch nicht nicht.', correct: false }
+                    ],
+                    explanation: 'The negation \"nicht\" comes after the verb in declarative sentences when negating the object. The word order is: Subject - Verb - Object - Negation or before the object depending on what is negated.'
+                },
+                {
+                    type: 'rearrange',
+                    question: 'Arrange these words to form a correct sentence about drinking water',
+                    words: ['trinkt', 'Wasser', 'Er'],
+                    correctOrder: ['Er', 'trinkt', 'Wasser'],
+                    explanation: 'The correct SVO order places the subject \"Er\" (he) first, the verb \"trinkt\" (drinks) second, and the object \"Wasser\" (water) third: \"Er trinkt Wasser.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'How do you ask \"What is your name?\"',
+                    options: [
+                        { text: 'Wie heißt du?', correct: true },
+                        { text: 'Was heißt du?', correct: false },
+                        { text: 'Wer heißt du?', correct: false },
+                        { text: 'Heißt du wie?', correct: false }
+                    ],
+                    explanation: 'The correct W-question (question word first) structure is: \"Wie\" (how/what) - \"heißt\" (are called) - \"du\" (you). This is the standard question for names.'
+                }
+            ],
+            nounsArticles: [
+                {
+                    type: 'multipleChoice',
+                    question: 'Which article correctly completes this? \"__ Haus ist groß.\" (The house is big)',
+                    options: [
+                        { text: 'Das', correct: true },
+                        { text: 'Der', correct: false },
+                        { text: 'Die', correct: false },
+                        { text: 'Ein', correct: false }
+                    ],
+                    explanation: '\"Haus\" (house) is a neuter noun, so it uses the definite article \"das\". Definite articles are: der (masculine), die (feminine), das (neuter).'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which is correct? \"I have __  cat.\"',
+                    options: [
+                        { text: 'eine Katze', correct: true },
+                        { text: 'ein Katze', correct: false },
+                        { text: 'einen Katze', correct: false },
+                        { text: 'der Katze', correct: false }
+                    ],
+                    explanation: '\"Katze\" (cat) is feminine, so the indefinite article is \"eine\". In nominative case: ein (masc./neut.), eine (fem.). The nominative case is used for the subject.'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Fill in the blank with the correct article: \"__ Frau ist Lehrerin.\" (The woman is a teacher)',
+                    sentence: '__ Frau ist Lehrerin.',
+                    answer: 'Die',
+                    options: ['Der', 'Das', 'Die', 'Ein'],
+                    explanation: '\"Frau\" (woman) is feminine, requiring the definite article \"die\". The definite articles by gender are: der (masc.), die (fem.), das (neut.).'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'In plural, all definite articles become:',
+                    options: [
+                        { text: 'die', correct: true },
+                        { text: 'der', correct: false },
+                        { text: 'den', correct: false },
+                        { text: 'das', correct: false }
+                    ],
+                    explanation: 'Plural nouns in German use \"die\" for all genders, regardless of whether the singular was der, die, or das. This neutralizes the gender distinction in plural form.'
+                },
+                {
+                    type: 'match',
+                    question: 'Match the nouns with their correct articles:',
+                    pairs: [
+                        { left: 'Mann', right: 'der', correct: true },
+                        { left: 'Frau', right: 'die', correct: true },
+                        { left: 'Kind', right: 'das', correct: true },
+                        { left: 'Menschen', right: 'die', correct: true }
+                    ],
+                    explanation: 'Each noun has a specific gender in German: der Mann (masculine), die Frau (feminine), das Kind (neuter), die Menschen (plural).'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which phrase uses the indefinite article correctly?',
+                    options: [
+                        { text: 'ein Buch', correct: true },
+                        { text: 'ein Frau', correct: false },
+                        { text: 'eine Mann', correct: false },
+                        { text: 'ein Menschen', correct: false }
+                    ],
+                    explanation: '\"Buch\" (book) is neuter, so \"ein\" is correct. Indefinite articles: ein (masculine/neuter), eine (feminine). A book is neuter, so \"ein Buch\" is correct.'
+                }
+            ],
+            pronouns: [
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"__ bin ein Schüler.\" (I am a student)',
+                    sentence: '__ bin ein Schüler.',
+                    answer: 'Ich',
+                    options: ['Du', 'Ich', 'Er', 'Sie'],
+                    explanation: 'The first-person singular pronoun is \"Ich\" (I). Personal pronouns in nominative: ich, du, er, sie, es, wir, ihr, sie/Sie.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which pronoun is used for formal \"you\" (one or multiple people)?',
+                    options: [
+                        { text: 'Sie', correct: true },
+                        { text: 'du', correct: false },
+                        { text: 'ihr', correct: false },
+                        { text: 'es', correct: false }
+                    ],
+                    explanation: 'The formal \"you\" is \"Sie\" (always capitalized). Use \"du\" for informal singular, \"ihr\" for informal plural, and \"Sie\" for formal singular or plural.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which sentence correctly uses \"es\"?',
+                    options: [
+                        { text: 'Das Kind spielt. Es ist klein.', correct: true },
+                        { text: 'Der Mann ist alt. Es ist Lehrer.', correct: false },
+                        { text: 'Die Frau spricht. Es spricht Englisch.', correct: false },
+                        { text: 'Die Katze schläft. Es schläft.', correct: false }
+                    ],
+                    explanation: '\"Es\" (it) is the neuter pronoun used for neuter nouns. \"Das Kind\" is neuter, so \"Es ist klein\" is correct. \"Es\" cannot replace masculine or feminine nouns.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Complete: \"Wir sind Studenten. __ sind intelligent.\" (We are students. We are intelligent)',
+                    options: [
+                        { text: 'Wir', correct: true },
+                        { text: 'Sie', correct: false },
+                        { text: 'Ihr', correct: false },
+                        { text: 'Es', correct: false }
+                    ],
+                    explanation: 'The first-person plural pronoun is \"Wir\" (we). It maintains the same subject throughout the sentence: \"Wir sind Studenten. Wir sind intelligent.\"'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Fill in: \"__ spielst Fußball.\" (You play football - informal singular)',
+                    sentence: '__ spielst Fußball.',
+                    answer: 'Du',
+                    options: ['Ich', 'Du', 'Sie', 'Ihr'],
+                    explanation: 'The informal singular \"you\" is \"du\". The verb \"spielst\" is conjugated for \"du\", confirming the correct pronoun: \"Du spielst Fußball.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'How do you say \"they\" in German?',
+                    options: [
+                        { text: 'sie', correct: true },
+                        { text: 'Sie', correct: false },
+                        { text: 'es', correct: false },
+                        { text: 'er', correct: false }
+                    ],
+                    explanation: '\"Sie\" (capitalized) is the formal \"you\", while \"sie\" (lowercase) means \"they\". Example: \"Sie spielen Fußball\" (they play football).'
+                }
+            ],
+            verbsPresentTense: [
+                {
+                    type: 'fillBlank',
+                    question: 'Conjugate: \"Ich __ Deutsch.\" (I learn German - using \"lernen\")',
+                    sentence: 'Ich __ Deutsch.',
+                    answer: 'lerne',
+                    options: ['lernen', 'lernst', 'lerne', 'lernt'],
+                    explanation: 'For \"ich\", the regular present tense ending is -e. The stem \"lern\" + ending -e = \"lerne\". Example: \"Ich lerne Deutsch.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Conjugate \"spielen\" for \"du\": \"Du __ Fußball.\" (You play football)',
+                    options: [
+                        { text: 'spielst', correct: true },
+                        { text: 'spielen', correct: false },
+                        { text: 'spiele', correct: false },
+                        { text: 'spielet', correct: false }
+                    ],
+                    explanation: 'For \"du\", the regular present tense ending is -st. The stem \"spiel\" + ending -st = \"spielst\". Example: \"Du spielst Fußball.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which is the correct conjugation of \"sein\" for \"ich\"?',
+                    options: [
+                        { text: 'Ich bin', correct: true },
+                        { text: 'Ich seid', correct: false },
+                        { text: 'Ich sind', correct: false },
+                        { text: 'Ich bist', correct: false }
+                    ],
+                    explanation: '\"Sein\" (to be) is irregular. For \"ich\", it becomes \"bin\". This is one of the most important irregular verbs to learn.'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Er __ ein Haus.\" (He has a house - using \"haben\")',
+                    sentence: 'Er __ ein Haus.',
+                    answer: 'hat',
+                    options: ['haben', 'hat', 'habe', 'habt'],
+                    explanation: '\"Haben\" (to have) is irregular. For \"er\", it becomes \"hat\". Example: \"Er hat ein Haus.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Vowel-changing verbs: \"sprechen\" (to speak) - du form',
+                    options: [
+                        { text: 'Du sprichst', correct: true },
+                        { text: 'Du sprechst', correct: false },
+                        { text: 'Du sprichtest', correct: false },
+                        { text: 'Du sprechen', correct: false }
+                    ],
+                    explanation: 'In \"sprechen\", the \"e\" changes to \"i\" for some pronouns. For \"du\", it becomes \"du sprichst\". This is a vowel-changing verb.'
+                },
+                {
+                    type: 'rearrange',
+                    question: 'Form the correct present tense: \"wir / Deutsch / lernen\"',
+                    words: ['Wir', 'lernen', 'Deutsch'],
+                    correctOrder: ['Wir', 'lernen', 'Deutsch'],
+                    explanation: 'The correct verb conjugation for \"wir\" is \"lernen\" (plural present tense). The sentence: \"Wir lernen Deutsch.\" (We learn German).'
+                }
+            ],
+            negation: [
+                {
+                    type: 'multipleChoice',
+                    question: 'Which correctly negates this sentence? \"Ich lerne Deutsch.\"',
+                    options: [
+                        { text: 'Ich lerne nicht Deutsch.', correct: true },
+                        { text: 'Ich nicht lerne Deutsch.', correct: false },
+                        { text: 'Nicht ich lerne Deutsch.', correct: false },
+                        { text: 'Ich lerne Deutsch nicht nicht.', correct: false }
+                    ],
+                    explanation: 'The negation \"nicht\" comes after the verb or before the object. \"Ich lerne nicht Deutsch\" negates the object (what is learned).'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete with \"kein\" or \"nicht\": \"Ich habe __ Buch.\" (I don\'t have a book)',
+                    sentence: 'Ich habe __ Buch.',
+                    answer: 'kein',
+                    options: ['kein', 'nicht', 'keine', 'nichts'],
+                    explanation: '\"Kein\" is used to negate indefinite nouns. \"Buch\" is neuter and singular, so \"kein\" is correct: \"Ich habe kein Buch.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'How do you say \"That is not a cat.\"?',
+                    options: [
+                        { text: 'Das ist keine Katze.', correct: true },
+                        { text: 'Das ist nicht Katze.', correct: false },
+                        { text: 'Das ist kein Katze.', correct: false },
+                        { text: 'Das ist nicht eine Katze.', correct: false }
+                    ],
+                    explanation: '\"Katze\" is feminine, so \"kein\" becomes \"keine\" to agree with the gender. \"Das ist keine Katze\" is correct.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'When should you use \"nicht\" instead of \"kein\"?',
+                    options: [
+                        { text: 'When the noun has a definite article (der/die/das)', correct: true },
+                        { text: 'When the noun is plural', correct: false },
+                        { text: 'When describing people', correct: false },
+                        { text: 'When the sentence is a question', correct: false }
+                    ],
+                    explanation: 'Use \"nicht\" for definite nouns: \"Ich sehe den Mann nicht\" (I don\'t see the man). Use \"kein\" for indefinite nouns: \"Ich sehe einen Mann nicht / einen Mann nicht sehe ich\".'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Ich trinke __ Kaffee.\" (I don\'t drink coffee)',
+                    sentence: 'Ich trinke __ Kaffee.',
+                    answer: 'keinen',
+                    options: ['nicht', 'keinen', 'keine', 'kein'],
+                    explanation: '\"Kaffee\" is masculine and in accusative case (direct object), so \"kein\" becomes \"keinen\": \"Ich trinke keinen Kaffee.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which negation is correct? \"I see the man.\" → \"I don\'t see the man.\"',
+                    options: [
+                        { text: 'Ich sehe den Mann nicht.', correct: true },
+                        { text: 'Ich sehe keinen Mann.', correct: false },
+                        { text: 'Ich nicht sehe den Mann.', correct: false },
+                        { text: 'Ich sehe den Mann kein.', correct: false }
+                    ],
+                    explanation: 'With definite nouns (den Mann = \"the man\"), use \"nicht\": \"Ich sehe den Mann nicht.\" With indefinite nouns, use \"kein\": \"Ich sehe keinen Mann.\"'
+                }
+            ],
+            accusativeCase: [
+                {
+                    type: 'multipleChoice',
+                    question: 'What is the accusative form of \"der Mann\"?',
+                    options: [
+                        { text: 'den Mann', correct: true },
+                        { text: 'der Mann', correct: false },
+                        { text: 'dem Mann', correct: false },
+                        { text: 'des Mann', correct: false }
+                    ],
+                    explanation: 'In accusative case, the masculine article changes from \"der\" to \"den\". Only masculine singular changes. Feminine and neuter stay the same.'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Ich sehe __ Mann.\" (I see a man)',
+                    sentence: 'Ich sehe __ Mann.',
+                    answer: 'einen',
+                    options: ['einen', 'ein', 'eine', 'einem'],
+                    explanation: 'Accusative masculine indefinite article is \"einen\". In nominative it would be \"ein Mann\", but in accusative (direct object) it becomes \"einen Mann\".'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which sentence correctly uses the accusative?',
+                    options: [
+                        { text: 'Sie sieht die Frau.', correct: true },
+                        { text: 'Sie sieht der Frau.', correct: false },
+                        { text: 'Sie sieht den Frau.', correct: false },
+                        { text: 'Sie sieht einem Frau.', correct: false }
+                    ],
+                    explanation: 'Feminine nouns don\'t change in accusative. \"Die Frau\" stays \"die Frau\" in accusative. Only masculine singular changes from \"der\" to \"den\".'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'What about neuter nouns in accusative? \"das Auto\"',
+                    options: [
+                        { text: 'das Auto (no change)', correct: true },
+                        { text: 'den Auto', correct: false },
+                        { text: 'dem Auto', correct: false },
+                        { text: 'des Auto', correct: false }
+                    ],
+                    explanation: 'Neuter nouns also don\'t change in accusative. \"Das Auto\" stays \"das Auto\". Only masculine singular changes in accusative case.'
+                },
+                {
+                    type: 'rearrange',
+                    question: 'Complete in accusative: \"I eat the apple\" - Ich esse __ Apfel',
+                    words: ['einen', 'den', 'Apfel'],
+                    correctOrder: ['den', 'Apfel'],
+                    explanation: '\"Apfel\" (apple) is masculine. In nominative: \"der Apfel\". In accusative (direct object): \"den Apfel\". Sentence: \"Ich esse den Apfel.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'How would you negate \"I see the apple\"? (Accusative)',
+                    options: [
+                        { text: 'Ich sehe den Apfel nicht.', correct: true },
+                        { text: 'Ich sehe keine Apfel.', correct: false },
+                        { text: 'Ich sehe nicht Apfel.', correct: false },
+                        { text: 'Ich sehe der Apfel nicht.', correct: false }
+                    ],
+                    explanation: 'With definite accusative nouns, use \"nicht\": \"Ich sehe den Apfel nicht.\" The accusative \"den Apfel\" is correct for masculine direct objects.'
+                }
+            ],
+            dativeCase: [
+                {
+                    type: 'multipleChoice',
+                    question: 'What is the dative form of \"der Mann\"?',
+                    options: [
+                        { text: 'dem Mann', correct: true },
+                        { text: 'den Mann', correct: false },
+                        { text: 'der Mann', correct: false },
+                        { text: 'des Mann', correct: false }
+                    ],
+                    explanation: 'In dative case, masculine articles change from \"der\" to \"dem\". All genders change in dative.'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Ich helfe __ Schüler.\" (I help the student)',
+                    sentence: 'Ich helfe __ Schüler.',
+                    answer: 'dem',
+                    options: ['den', 'dem', 'der', 'die'],
+                    explanation: '\"Schüler\" is masculine. In dative: \"dem\". Example: \"Ich helfe dem Schüler.\" The verb \"helfen\" (to help) takes the dative object.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'What is the dative form of \"die Frau\"?',
+                    options: [
+                        { text: 'der Frau', correct: true },
+                        { text: 'die Frau', correct: false },
+                        { text: 'den Frau', correct: false },
+                        { text: 'dem Frau', correct: false }
+                    ],
+                    explanation: 'In dative case, feminine articles change from \"die\" to \"der\". Example: \"Ich helfe der Frau.\" (I help the woman)'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Complete the dative sentence: \"Die Mutter gibt __ Tochter __ Buch.\"',
+                    options: [
+                        { text: 'der... das', correct: true },
+                        { text: 'den... den', correct: false },
+                        { text: 'die... die', correct: false },
+                        { text: 'dem... dem', correct: false }
+                    ],
+                    explanation: '\"Tochter\" (daughter) is feminine - dative form is \"der\". \"Buch\" (book) is neuter - nominative form is \"das\". The sentence follows dative-accusative word order.'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Ich gebe __ Freund einen Apfel.\" (I give my friend an apple)',
+                    sentence: 'Ich gebe __ Freund einen Apfel.',
+                    answer: 'dem',
+                    options: ['den', 'dem', 'der', 'einen'],
+                    explanation: '\"Freund\" (friend) is masculine. In dative: \"dem\". The indirect object \"dem Freund\" (to the friend) takes dative case.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which is the correct dative structure? \"I help the children\"',
+                    options: [
+                        { text: 'Ich helfe den Kindern.', correct: true },
+                        { text: 'Ich helfe die Kinder.', correct: false },
+                        { text: 'Ich helfe der Kindern.', correct: false },
+                        { text: 'Ich helfe dem Kindern.', correct: false }
+                    ],
+                    explanation: 'Plural dative uses \"den\" for all genders: \"den Kindern\". The -n ending is also added to the noun in dative plural.'
+                }
+            ],
+            prepositions: [
+                {
+                    type: 'multipleChoice',
+                    question: 'Complete with the correct case: \"Das ist __ den Mann.\" (This is for the man)',
+                    options: [
+                        { text: 'für', correct: true },
+                        { text: 'mit', correct: false },
+                        { text: 'von', correct: false },
+                        { text: 'nach', correct: false }
+                    ],
+                    explanation: '\"Für\" (for) is an accusative preposition. \"Den Mann\" is accusative (masculine). \"Das ist für den Mann.\"'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Ich gehe __ dem Freund.\" (I go with the friend)',
+                    sentence: 'Ich gehe __ dem Freund.',
+                    answer: 'mit',
+                    options: ['mit', 'zu', 'von', 'für'],
+                    explanation: '\"Mit\" (with) is a dative preposition. \"Dem Freund\" is dative (masculine). \"Ich gehe mit dem Freund.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Movement or location? \"Ich gehe in die Schule.\" (I go into the school)',
+                    options: [
+                        { text: 'Movement (accusative)', correct: true },
+                        { text: 'Location (dative)', correct: false },
+                        { text: 'Neither', correct: false },
+                        { text: 'Genitive', correct: false }
+                    ],
+                    explanation: '\"Gehen\" (to go) implies movement. The accusative \"die Schule\" shows movement INTO the school: \"Ich gehe in die Schule.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which is correct? \"I am in the school\" (location)',
+                    options: [
+                        { text: 'Ich bin in der Schule.', correct: true },
+                        { text: 'Ich bin in die Schule.', correct: false },
+                        { text: 'Ich bin im Schule.', correct: false },
+                        { text: 'Ich bin in den Schule.', correct: false }
+                    ],
+                    explanation: 'With location (where something is), use dative. \"In der Schule\" (in the school) uses dative: \"der\" (dative feminine). \"Ich bin in der Schule.\"'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Das Buch ist __ meinem Vater.\" (The book is from my father)',
+                    sentence: 'Das Buch ist __ meinem Vater.',
+                    answer: 'von',
+                    options: ['von', 'für', 'durch', 'gegen'],
+                    explanation: '\"Von\" (from) is a dative preposition. \"Meinem Vater\" is dative (masculine). \"Das Buch ist von meinem Vater.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which preposition requires accusative?',
+                    options: [
+                        { text: 'für (for)', correct: true },
+                        { text: 'mit (with)', correct: false },
+                        { text: 'von (from)', correct: false },
+                        { text: 'bei (at)', correct: false }
+                    ],
+                    explanation: '\"Für\" (for) is an accusative preposition. The others: mit (dative), von (dative), bei (dative).'
+                }
+            ],
+            modalVerbs: [
+                {
+                    type: 'multipleChoice',
+                    question: 'Complete: \"Ich __ Deutsch sprechen.\" (I can speak German - using \"können\")',
+                    options: [
+                        { text: 'kann', correct: true },
+                        { text: 'kannst', correct: false },
+                        { text: 'können', correct: false },
+                        { text: 'könnt', correct: false }
+                    ],
+                    explanation: 'For \"ich\", \"können\" becomes \"kann\". The main verb \"sprechen\" stays in the infinitive at the end: \"Ich kann Deutsch sprechen.\"'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Du __ heute arbeiten.\" (You must work today - using \"müssen\")',
+                    sentence: 'Du __ heute arbeiten.',
+                    answer: 'musst',
+                    options: ['muss', 'musst', 'müssen', 'müsst'],
+                    explanation: 'For \"du\", \"müssen\" becomes \"musst\". Modal verb structure: modal (conjugated) + infinitive: \"Du musst heute arbeiten.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which correctly uses a modal verb?',
+                    options: [
+                        { text: 'Wir wollen Musik hören.', correct: true },
+                        { text: 'Wir wollen höre Musik.', correct: false },
+                        { text: 'Wir wollen Musik hoeren.', correct: false },
+                        { text: 'Wir hören Musik wollen.', correct: false }
+                    ],
+                    explanation: 'Modal verb structure: Subject + Modal (conjugated) + ... + Infinitive. \"Wir wollen Musik hören.\" = We want to listen to music.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'What does \"Sie müssen zur Schule gehen\" mean?',
+                    options: [
+                        { text: 'She/He must go to school', correct: true },
+                        { text: 'She/He wants to go to school', correct: false },
+                        { text: 'She/He can go to school', correct: false },
+                        { text: 'She/He should go to school', correct: false }
+                    ],
+                    explanation: '\"Müssen\" = must (necessity/obligation). \"Sie müssen zur Schule gehen\" expresses that going to school is necessary.'
+                },
+                {
+                    type: 'rearrange',
+                    question: 'Arrange: \"sprechen / können / Wir / Englisch\"',
+                    words: ['Wir', 'können', 'Englisch', 'sprechen'],
+                    correctOrder: ['Wir', 'können', 'Englisch', 'sprechen'],
+                    explanation: 'Correct modal structure: Subject + Modal verb (conjugated) + Object + Infinitive. \"Wir können Englisch sprechen.\" = We can speak English.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Complete with \"wollen\": \"Ich __ ein Eis essen.\" (I want to eat ice cream)',
+                    options: [
+                        { text: 'will', correct: true },
+                        { text: 'willst', correct: false },
+                        { text: 'wollen', correct: false },
+                        { text: 'wollt', correct: false }
+                    ],
+                    explanation: 'For \"ich\", \"wollen\" becomes \"will\". The sentence: \"Ich will ein Eis essen.\" (I want to eat ice cream).'
+                }
+            ],
+            separableVerbs: [
+                {
+                    type: 'multipleChoice',
+                    question: 'How do you say \"I call you\" using \"anrufen\"?',
+                    options: [
+                        { text: 'Ich rufe dich an.', correct: true },
+                        { text: 'Ich an rufe dich.', correct: false },
+                        { text: 'Ich rufe an dich.', correct: false },
+                        { text: 'Ich anrufe dich.', correct: false }
+                    ],
+                    explanation: '\"Anrufen\" (to call) is separable. The prefix \"an\" moves to the END in conjugated sentences: \"Ich rufe dich an.\"'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Ich __ um 7 Uhr __.\" (I get up at 7 o\'clock - using \"aufstehen\")',
+                    sentence: 'Ich __ um 7 Uhr __.',
+                    answer: 'stehe... auf',
+                    options: ['stehe... auf', 'aufstehe...', 'stehe auf...', 'auf stehe...'],
+                    explanation: '\"Aufstehen\" (to get up) is separable. The conjugated verb \"stehe\" comes in position 2, and the prefix \"auf\" moves to the end: \"Ich stehe um 7 Uhr auf.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which sentence correctly uses a separable verb?',
+                    options: [
+                        { text: 'Sie macht die Tür auf.', correct: true },
+                        { text: 'Sie aufmacht die Tür.', correct: false },
+                        { text: 'Sie macht auf die Tür.', correct: false },
+                        { text: 'Sie auf macht die Tür.', correct: false }
+                    ],
+                    explanation: '\"Aufmachen\" (to open) is separable. In conjugation: \"Sie macht die Tür auf.\" The prefix \"auf\" separates and goes to the end.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'What is the infinitive form? \"Bitte bring dein Buch mit!\"',
+                    options: [
+                        { text: 'mitbringen', correct: true },
+                        { text: 'bringmit', correct: false },
+                        { text: 'mit bring', correct: false },
+                        { text: 'bringing', correct: false }
+                    ],
+                    explanation: 'In \"Bitte bring dein Buch mit!\", the prefix \"mit\" has separated. The infinitive is \"mitbringen\" (to bring along).'
+                },
+                {
+                    type: 'rearrange',
+                    question: 'Form the conjugated sentence: \"einkaufen / gehen / Ich / morgen\"',
+                    words: ['Ich', 'gehe', 'morgen', 'einkaufen'],
+                    correctOrder: ['Ich', 'gehe', 'morgen', 'einkaufen'],
+                    explanation: '\"Einkaufen\" (to go shopping) is separable. The conjugation: \"Ich gehe morgen einkaufen.\" The infinitive stays at the end here as part of verb phrase.'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Wir __ morgen __.\" (We start tomorrow - using \"anfangen\")',
+                    sentence: 'Wir __ morgen __.',
+                    answer: 'fangen... an',
+                    options: ['fangen... an', 'anfangen...', 'fangen an...', 'an fangen...'],
+                    explanation: '\"Anfangen\" (to start) is separable. The conjugated \"fangen\" is in position 2, and the prefix \"an\" moves to the end: \"Wir fangen morgen an.\"'
+                }
+            ],
+            adjectivesBasic: [
+                {
+                    type: 'multipleChoice',
+                    question: 'Which is correct? \"a big house\"',
+                    options: [
+                        { text: 'ein großes Haus', correct: true },
+                        { text: 'ein Haus großes', correct: false },
+                        { text: 'großes ein Haus', correct: false },
+                        { text: 'ein großen Haus', correct: false }
+                    ],
+                    explanation: 'Adjectives come BEFORE the noun. \"Großes\" (big) + \"Haus\" (house) = \"ein großes Haus\".'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Das ist ein __ Auto.\" (That is a red car)',
+                    sentence: 'Das ist ein __ Auto.',
+                    answer: 'rotes',
+                    options: ['rotes', 'rot', 'rote', 'roten'],
+                    explanation: 'At A1 level, predicative adjectives (after \"sein\") have basic forms. \"Rot\" or \"rotes\" both work, but more naturally \"Das Auto ist rot.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Where do adjectives go in a German sentence?',
+                    options: [
+                        { text: 'Before the noun they describe', correct: true },
+                        { text: 'After the noun they describe', correct: false },
+                        { text: 'At the end of the sentence', correct: false },
+                        { text: 'At the beginning of the sentence', correct: false }
+                    ],
+                    explanation: 'German adjectives precede the noun: \"ein schönes Bild\" (a beautiful picture), \"ein neues Auto\" (a new car).'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which adjective placement is correct?',
+                    options: [
+                        { text: 'Die kleine Katze schläft.', correct: true },
+                        { text: 'Die Katze kleine schläft.', correct: false },
+                        { text: 'Kleine die Katze schläft.', correct: false },
+                        { text: 'Die Katze schläft kleine.', correct: false }
+                    ],
+                    explanation: 'The adjective \"kleine\" (small) must come before the noun \"Katze\": \"Die kleine Katze schläft.\" (The small cat sleeps).'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Das ist ein __ Apfel.\" (That is a green apple)',
+                    sentence: 'Das ist ein __ Apfel.',
+                    answer: 'grüner',
+                    options: ['grüner', 'grün', 'grüne', 'grünen'],
+                    explanation: 'Adjective before noun with \"ein\": \"ein grüner Apfel\". Predicative: \"Der Apfel ist grün.\" At A1, keep it simple.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'How do you say \"the old book\"?',
+                    options: [
+                        { text: 'das alte Buch', correct: true },
+                        { text: 'das Buch alte', correct: false },
+                        { text: 'alte das Buch', correct: false },
+                        { text: 'das Buchalt', correct: false }
+                    ],
+                    explanation: 'Adjective comes before the noun: \"alt\" (old) + \"Buch\" (book) = \"das alte Buch\" (the old book).'
+                }
+            ],
+            perfectTense: [
+                {
+                    type: 'multipleChoice',
+                    question: 'Complete: \"Ich __ ein Buch __.\" (I have read a book)',
+                    options: [
+                        { text: 'habe... gelesen', correct: true },
+                        { text: 'bin... gelesen', correct: false },
+                        { text: 'habe... lesen', correct: false },
+                        { text: 'habe... lesing', correct: false }
+                    ],
+                    explanation: 'Perfect tense: auxiliary verb (haben) + past participle (gelesen). \"Ich habe ein Buch gelesen.\" = I have read a book.'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Sie __ nach Berlin __.\" (She has traveled to Berlin - using \"fahren\")',
+                    sentence: 'Sie __ nach Berlin __.',
+                    answer: 'ist... gefahren',
+                    options: ['ist... gefahren', 'hat... gefahren', 'ist... fahren', 'hat... fahren'],
+                    explanation: '\"Fahren\" (to travel) is a movement verb, requiring \"sein\" as the auxiliary: \"Sie ist nach Berlin gefahren.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which verb is conjugated correctly in perfect tense?',
+                    options: [
+                        { text: 'Wir haben Deutsch gelernt.', correct: true },
+                        { text: 'Wir haben Deutsch lernen.', correct: false },
+                        { text: 'Wir haben Deutsch lernt.', correct: false },
+                        { text: 'Wir sind Deutsch gelernt.', correct: false }
+                    ],
+                    explanation: 'Perfect tense structure: auxiliary (haben) + past participle (gelernt). \"Wir haben Deutsch gelernt.\" = We have learned German.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Past participle of \"spielen\" (to play)',
+                    options: [
+                        { text: 'gespielt', correct: true },
+                        { text: 'spielt', correct: false },
+                        { text: 'spielen', correct: false },
+                        { text: 'spielte', correct: false }
+                    ],
+                    explanation: 'Regular verb past participle: ge + stem + t = \"gespielt\". Example: \"Ich habe Fußball gespielt.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'When do you use \"sein\" instead of \"haben\" in perfect tense?',
+                    options: [
+                        { text: 'With movement verbs (gehen, fahren, fliegen)', correct: true },
+                        { text: 'With all verbs', correct: false },
+                        { text: 'With feminine nouns', correct: false },
+                        { text: 'With questions', correct: false }
+                    ],
+                    explanation: 'Use \"sein\" with movement/change verbs: \"Ich bin nach Hause gegangen.\" Use \"haben\" with most other verbs: \"Ich habe gegessen.\"'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Du __ Tennis __.\" (You have played tennis)',
+                    sentence: 'Du __ Tennis __.',
+                    answer: 'hast... gespielt',
+                    options: ['hast... gespielt', 'bist... gespielt', 'hast... spielen', 'hast... spielte'],
+                    explanation: '\"Spielen\" (to play) is not a movement verb, so use \"haben\". For \"du\": \"du hast\". \"Du hast Tennis gespielt.\"'
+                }
+            ],
+            timeDates: [
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Es ist __ Uhr.\" (It is 3 o\'clock)',
+                    sentence: 'Es ist __ Uhr.',
+                    answer: 'drei',
+                    options: ['drei', 'drei o clock', 'III', 'Drei Uhr'],
+                    explanation: 'German time format: \"Es ist\" + number + \"Uhr\". Example: \"Es ist drei Uhr.\" = It is 3 o\'clock.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'How do you say \"2:30\" (half past two)?',
+                    options: [
+                        { text: 'Es ist halb drei.', correct: true },
+                        { text: 'Es ist zwei und halb.', correct: false },
+                        { text: 'Es ist 2:30.', correct: false },
+                        { text: 'Es ist 2 Uhr halb.', correct: false }
+                    ],
+                    explanation: 'In German, \"half past two\" is expressed as \"halb drei\" (half three), referring to the next hour coming halfway. \"Es ist halb drei.\"'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which days of the week is correct?',
+                    options: [
+                        { text: 'Montag, Dienstag, Mittwoch, Donnerstag', correct: true },
+                        { text: 'Monday, Tuesday, Wednesday, Thursday', correct: false },
+                        { text: 'Mon, Dien, Mitt, Donn', correct: false },
+                        { text: 'Montag, Dienstag, Mittwoch, Donerstag', correct: false }
+                    ],
+                    explanation: 'German days of the week: Montag (Monday), Dienstag (Tuesday), Mittwoch (Wednesday), Donnerstag (Thursday), Freitag (Friday), Samstag (Saturday), Sonntag (Sunday).'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Mein Geburtstag ist __ März.\" (My birthday is in March)',
+                    sentence: 'Mein Geburtstag ist __ März.',
+                    answer: 'im',
+                    options: ['im', 'in', 'am', 'den'],
+                    explanation: 'German months use \"im\" (in the): \"im März\" (in March). \"Im\" is the contraction of \"in dem\". Months: Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'How do you say \"today is September 15th\"?',
+                    options: [
+                        { text: 'Heute ist der 15. September.', correct: true },
+                        { text: 'Heute ist 15. September.', correct: false },
+                        { text: 'Heute ist September 15.', correct: false },
+                        { text: 'Heute ist der September 15.', correct: false }
+                    ],
+                    explanation: 'German date format: \"der\" + number + month. \"Heute ist der 15. September.\" = Today is September 15th.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'Which is correct for \"on Monday\"?',
+                    options: [
+                        { text: 'am Montag', correct: true },
+                        { text: 'im Montag', correct: false },
+                        { text: 'den Montag', correct: false },
+                        { text: 'Montag am', correct: false }
+                    ],
+                    explanation: 'Days of the week use \"am\" (on the): \"am Montag\" (on Monday). \"Am\" is the contraction of \"an dem\".'
+                }
+            ],
+            everydayCommunication: [
+                {
+                    type: 'multipleChoice',
+                    question: 'How do you greet someone in the morning?',
+                    options: [
+                        { text: 'Guten Morgen!', correct: true },
+                        { text: 'Gute Nacht!', correct: false },
+                        { text: 'Guten Abend!', correct: false },
+                        { text: 'Auf Wiedersehen!', correct: false }
+                    ],
+                    explanation: '\"Guten Morgen!\" (Good morning) is used as a greeting in the morning. Other greetings: \"Hallo\", \"Guten Abend\" (evening), \"Gute Nacht\" (good night).'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Wie __ du?\" (How are you? - informal)',
+                    sentence: 'Wie __ du?',
+                    answer: 'geht es',
+                    options: ['geht es', 'heißt du', 'wohnst du', 'bist du'],
+                    explanation: '\"Wie geht es dir?\" = How are you? (informal). The verb \"gehen\" (to go) is used idiomatically for \"how are you\".'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'What does \"Wie heißt du?\" mean?',
+                    options: [
+                        { text: 'What is your name?', correct: true },
+                        { text: 'How are you?', correct: false },
+                        { text: 'Where do you live?', correct: false },
+                        { text: 'What do you like?', correct: false }
+                    ],
+                    explanation: '\"Wie heißt du?\" literally means \"How are you called?\" but translates as \"What is your name?\" \"Heißen\" = to be called.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'How do you express that you like something?',
+                    options: [
+                        { text: 'Ich mag...', correct: true },
+                        { text: 'Ich hasse...', correct: false },
+                        { text: 'Ich kann...', correct: false },
+                        { text: 'Ich will...', correct: false }
+                    ],
+                    explanation: '\"Ich mag...\" (I like...) expresses preference. Example: \"Ich mag Musik.\" = I like music. \"Ich mag nicht...\" = I don\'t like...'
+                },
+                {
+                    type: 'fillBlank',
+                    question: 'Complete: \"Ich bin __ Jahre alt.\" (I am 16 years old)',
+                    sentence: 'Ich bin __ Jahre alt.',
+                    answer: 'sechzehn',
+                    options: ['sechzehn', '16', 'sixteen', 'sechzehn Jahre'],
+                    explanation: 'Numbers 0-100 in German: null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf, dreizehn, vierzehn, fünfzehn, sechzehn, etc.'
+                },
+                {
+                    type: 'multipleChoice',
+                    question: 'How do you politely say \"thank you\" and \"please\"?',
+                    options: [
+                        { text: 'Danke, bitte', correct: true },
+                        { text: 'Ja, nein', correct: false },
+                        { text: 'Guten Tag, Auf Wiedersehen', correct: false },
+                        { text: 'Entschuldigung, Danke', correct: false }
+                    ],
+                    explanation: '\"Danke\" (thank you) and \"Bitte\" (please) are essential polite expressions. \"Entschuldigung\" = excuse me/sorry.'
+                }
+            ]
+        };
+
+        // State
+        let currentPage = 'study';
+        let currentTopic = null;
+        let currentQuestionIndex = 0;
+        let answers = {};
+        let currentTopicQuestions = [];
+
+        // Initialize App
+        function initApp() {
+            setupMenuListeners();
+            showStudyContent();
+        }
+
+        function setupMenuListeners() {
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const page = this.getAttribute('data-page');
+                    switchPage(page);
+                });
+            });
+        }
+
+        function switchPage(page) {
+            currentPage = page;
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+            document.querySelector(`[data-page="${page}"]`).classList.add('active');
+
+            document.querySelectorAll('.study-content, .practice-content').forEach(el => el.classList.remove('active'));
+
+            if (page === 'study') {
+                showStudyContent();
+            } else {
+                showPracticeContent();
+            }
+        }
+
+        function showStudyContent() {
+            document.querySelector('.study-content').classList.add('active');
+            renderStudyTabs();
+            if (!currentTopic) {
+                currentTopic = Object.keys(grammarTopics)[0];
+            }
+            renderStudyTopicContent();
+        }
+
+        function renderStudyTabs() {
+            const tabsContainer = document.getElementById('studyTabs');
+            tabsContainer.innerHTML = '';
+
+            Object.entries(grammarTopics).forEach(([key, topic]) => {
+                const tab = document.createElement('button');
+                tab.className = `topic-tab ${key === currentTopic ? 'active' : ''}`;
+                tab.textContent = topic.name;
+                tab.addEventListener('click', () => {
+                    currentTopic = key;
+                    renderStudyTabs();
+                    renderStudyTopicContent();
+                });
+                tabsContainer.appendChild(tab);
+            });
+        }
+
+        function renderStudyTopicContent() {
+            const contentContainer = document.getElementById('studyContent');
+            contentContainer.innerHTML = '';
+
+            const topic = grammarTopics[currentTopic];
+            topic.concepts.forEach(concept => {
+                const card = document.createElement('div');
+                card.className = 'concept-card';
+
+                let html = `<h3>${concept.title}</h3>`;
+
+                // Definition
+                html += `<div class="concept-section">
+                    <h4>Definition</h4>
+                    <p>${concept.definition}</p>
+                </div>`;
+
+                // Rules
+                if (concept.rules && concept.rules.length > 0) {
+                    html += `<div class="concept-section">
+                        <h4>Rules</h4>`;
+                    concept.rules.forEach(ruleObj => {
+                        html += `<p><strong>${ruleObj.rule}</strong></p>`;
+                        ruleObj.examples.forEach(ex => {
+                            html += `<div class="example">
+                                <div class="example-de">${ex.de}</div>
+                                <div class="example-en">${ex.en}</div>
+                            </div>`;
+                        });
+                    });
+                    html += `</div>`;
+                }
+
+                // Exceptions
+                if (concept.exceptions && concept.exceptions.length > 0) {
+                    html += `<div class="concept-section">
+                        <h4>Exceptions</h4>`;
+                    concept.exceptions.forEach(excObj => {
+                        html += `<p><strong>Exception:</strong> ${excObj.exception}</p>
+                                <p><strong>Reason:</strong> ${excObj.reason}</p>`;
+                        excObj.examples.forEach(ex => {
+                            html += `<div class="example">
+                                <div class="example-de">${ex.de}</div>
+                                <div class="example-en">${ex.en}</div>
+                            </div>`;
+                        });
+                    });
+                    html += `</div>`;
+                }
+
+                card.innerHTML = html;
+                contentContainer.appendChild(card);
+            });
+        }
+
+        function showPracticeContent() {
+            document.querySelector('.practice-content').classList.add('active');
+            renderPracticeTabs();
+            if (!currentTopic) {
+                currentTopic = Object.keys(practiceQuestions)[0];
+            }
+            resetPractice();
+        }
+
+        function renderPracticeTabs() {
+            const tabsContainer = document.getElementById('practiceTabs');
+            tabsContainer.innerHTML = '';
+
+            Object.entries(practiceQuestions).forEach(([key, _]) => {
+                const topic = grammarTopics[key];
+                const tab = document.createElement('button');
+                tab.className = `topic-tab ${key === currentTopic ? 'active' : ''}`;
+                tab.textContent = topic.name;
+                tab.addEventListener('click', () => {
+                    currentTopic = key;
+                    renderPracticeTabs();
+                    resetPractice();
+                });
+                tabsContainer.appendChild(tab);
+            });
+        }
+
+        function resetPractice() {
+            currentQuestionIndex = 0;
+            answers = {};
+            currentTopicQuestions = [...practiceQuestions[currentTopic]];
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const contentContainer = document.getElementById('practiceContent');
+            contentContainer.innerHTML = '';
+
+            if (currentQuestionIndex >= currentTopicQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const progressPercent = ((currentQuestionIndex) / currentTopicQuestions.length) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+            document.getElementById('progressText').textContent = `Question ${currentQuestionIndex + 1} of ${currentTopicQuestions.length}`;
+
+            const question = currentTopicQuestions[currentQuestionIndex];
+            const questionCard = document.createElement('div');
+            questionCard.className = 'question-card';
+
+            const typeLabel = document.createElement('div');
+            typeLabel.className = 'question-type-label';
+            typeLabel.textContent = question.type.replace(/([A-Z])/g, ' $1').trim().toUpperCase();
+
+            const questionNumber = document.createElement('div');
+            questionNumber.className = 'question-number';
+            questionNumber.textContent = `Question ${currentQuestionIndex + 1}`;
+
+            const questionText = document.createElement('div');
+            questionText.className = 'question-text';
+            questionText.textContent = question.question;
+
+            questionCard.appendChild(questionNumber);
+            questionCard.appendChild(typeLabel);
+            questionCard.appendChild(questionText);
+
+            if (question.type === 'multipleChoice') {
+                renderMultipleChoice(questionCard, question);
+            } else if (question.type === 'fillBlank') {
+                renderFillBlank(questionCard, question);
+            } else if (question.type === 'match') {
+                renderMatch(questionCard, question);
+            } else if (question.type === 'rearrange') {
+                renderRearrange(questionCard, question);
+            }
+
+            contentContainer.appendChild(questionCard);
+        }
+
+        function renderMultipleChoice(container, question) {
+            const optionsGrid = document.createElement('div');
+            optionsGrid.className = 'options-grid';
+
+            question.options.forEach((option, idx) => {
+                const optionBtn = document.createElement('button');
+                optionBtn.className = 'option';
+                optionBtn.textContent = option.text;
+                optionBtn.addEventListener('click', () => selectAnswer(idx, question));
+                optionsGrid.appendChild(optionBtn);
+            });
+
+            container.appendChild(optionsGrid);
+
+            const btnGroup = document.createElement('div');
+            btnGroup.className = 'button-group';
+
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'btn-check';
+            checkBtn.textContent = 'Check Answer';
+            checkBtn.addEventListener('click', () => checkMultipleChoice(question));
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn-primary';
+            nextBtn.textContent = 'Next';
+            nextBtn.style.display = 'none';
+            nextBtn.id = `nextBtn-${currentQuestionIndex}`;
+            nextBtn.addEventListener('click', () => goToNextQuestion());
+
+            btnGroup.appendChild(checkBtn);
+            btnGroup.appendChild(nextBtn);
+            container.appendChild(btnGroup);
+        }
+
+        function selectAnswer(index, question) {
+            answers[currentQuestionIndex] = index;
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, idx) => {
+                if (idx === index) {
+                    opt.classList.add('selected');
+                } else {
+                    opt.classList.remove('selected');
+                }
+            });
+        }
+
+        function checkMultipleChoice(question) {
+            const selectedIndex = answers[currentQuestionIndex];
+            if (selectedIndex === undefined) {
+                alert('Please select an answer');
+                return;
+            }
+
+            const isCorrect = question.options[selectedIndex].correct;
+            const options = document.querySelectorAll('.option');
+
+            options.forEach((opt, idx) => {
+                opt.disabled = true;
+                opt.classList.add('disabled');
+                if (question.options[idx].correct) {
+                    opt.classList.add('correct');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            const feedback = document.createElement('div');
+            feedback.className = `feedback show ${isCorrect ? 'correct' : 'incorrect'}`;
+
+            const title = document.createElement('div');
+            title.className = 'feedback-title';
+            title.textContent = isCorrect ? '✓ Correct!' : '✗ Incorrect';
+
+            const explanation = document.createElement('div');
+            explanation.className = 'feedback-explanation';
+            explanation.innerHTML = `<strong>Explanation:</strong> ${question.explanation}`;
+
+            feedback.appendChild(title);
+            feedback.appendChild(explanation);
+
+            const checkBtn = document.querySelector('.btn-check');
+            checkBtn.style.display = 'none';
+            const nextBtn = document.getElementById(`nextBtn-${currentQuestionIndex}`);
+            nextBtn.style.display = 'block';
+
+            const buttonGroup = document.querySelector('.button-group');
+            buttonGroup.appendChild(feedback);
+
+            answers[currentQuestionIndex] = { index: selectedIndex, correct: isCorrect };
+        }
+
+        function renderFillBlank(container, question) {
+            const inputContainer = document.createElement('div');
+            inputContainer.style.marginBottom = 'var(--spacing-md)';
+            inputContainer.innerHTML = question.sentence.replace('__', '<input type="text" class="fillblank-input" placeholder="Type answer">');
+
+            container.appendChild(inputContainer);
+
+            const btnGroup = document.createElement('div');
+            btnGroup.className = 'button-group';
+
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'btn-check';
+            checkBtn.textContent = 'Check Answer';
+            checkBtn.addEventListener('click', () => checkFillBlank(question));
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn-primary';
+            nextBtn.textContent = 'Next';
+            nextBtn.style.display = 'none';
+            nextBtn.id = `nextBtn-${currentQuestionIndex}`;
+            nextBtn.addEventListener('click', () => goToNextQuestion());
+
+            btnGroup.appendChild(checkBtn);
+            btnGroup.appendChild(nextBtn);
+            container.appendChild(btnGroup);
+        }
+
+        function checkFillBlank(question) {
+            const input = document.querySelector('.fillblank-input');
+            const userAnswer = input.value.trim().toLowerCase();
+            const correctAnswer = question.answer.toLowerCase();
+            const isCorrect = userAnswer === correctAnswer;
+
+            input.disabled = true;
+            input.style.borderColor = isCorrect ? 'var(--color-success)' : 'var(--color-warning)';
+            input.style.backgroundColor = isCorrect ? '#f1f8f6' : '#fdf1f0';
+
+            const feedback = document.createElement('div');
+            feedback.className = `feedback show ${isCorrect ? 'correct' : 'incorrect'}`;
+
+            const title = document.createElement('div');
+            title.className = 'feedback-title';
+            title.textContent = isCorrect ? '✓ Correct!' : '✗ Incorrect';
+
+            if (!isCorrect) {
+                const correctText = document.createElement('div');
+                correctText.style.marginBottom = 'var(--spacing-sm)';
+                correctText.innerHTML = `<strong>Correct answer:</strong> ${question.answer}`;
+                feedback.appendChild(correctText);
+            }
+
+            const explanation = document.createElement('div');
+            explanation.className = 'feedback-explanation';
+            explanation.innerHTML = `<strong>Explanation:</strong> ${question.explanation}`;
+
+            feedback.appendChild(title);
+            feedback.appendChild(explanation);
+
+            const checkBtn = document.querySelector('.btn-check');
+            checkBtn.style.display = 'none';
+            const nextBtn = document.getElementById(`nextBtn-${currentQuestionIndex}`);
+            nextBtn.style.display = 'block';
+
+            const buttonGroup = document.querySelector('.button-group');
+            buttonGroup.appendChild(feedback);
+
+            answers[currentQuestionIndex] = { answer: userAnswer, correct: isCorrect };
+        }
+
+        function renderMatch(container, question) {
+            const matchContainer = document.createElement('div');
+            matchContainer.style.marginBottom = 'var(--spacing-md)';
+
+            question.pairs.forEach((pair, idx) => {
+                const matchItem = document.createElement('div');
+                matchItem.className = 'match-item';
+                matchItem.innerHTML = `
+                    <div class="match-left" data-left="${idx}">${pair.left}</div>
+                    <div class="match-right" data-right="${idx}">${pair.right}</div>
+                `;
+                matchContainer.appendChild(matchItem);
+            });
+
+            container.appendChild(matchContainer);
+
+            const btnGroup = document.createElement('div');
+            btnGroup.className = 'button-group';
+
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'btn-check';
+            checkBtn.textContent = 'Check Answers';
+            checkBtn.addEventListener('click', () => checkMatch(question));
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn-primary';
+            nextBtn.textContent = 'Next';
+            nextBtn.style.display = 'none';
+            nextBtn.id = `nextBtn-${currentQuestionIndex}`;
+            nextBtn.addEventListener('click', () => goToNextQuestion());
+
+            btnGroup.appendChild(checkBtn);
+            btnGroup.appendChild(nextBtn);
+            container.appendChild(btnGroup);
+        }
+
+        function checkMatch(question) {
+            const allCorrect = question.pairs.every(pair => pair.correct);
+            const feedback = document.createElement('div');
+            feedback.className = `feedback show ${allCorrect ? 'correct' : 'incorrect'}`;
+
+            const title = document.createElement('div');
+            title.className = 'feedback-title';
+            title.textContent = allCorrect ? '✓ All matches correct!' : '✗ Some matches are incorrect';
+
+            const explanation = document.createElement('div');
+            explanation.className = 'feedback-explanation';
+            explanation.innerHTML = `<strong>Explanation:</strong> ${question.explanation}`;
+
+            feedback.appendChild(title);
+            feedback.appendChild(explanation);
+
+            document.querySelectorAll('.match-item').forEach(item => {
+                const matchLeft = item.querySelector('.match-left');
+                const matchRight = item.querySelector('.match-right');
+                matchLeft.style.pointerEvents = 'none';
+                matchRight.style.pointerEvents = 'none';
+                matchLeft.classList.add('disabled');
+                matchRight.classList.add('disabled');
+            });
+
+            const checkBtn = document.querySelector('.btn-check');
+            checkBtn.style.display = 'none';
+            const nextBtn = document.getElementById(`nextBtn-${currentQuestionIndex}`);
+            nextBtn.style.display = 'block';
+
+            const buttonGroup = document.querySelector('.button-group');
+            buttonGroup.appendChild(feedback);
+
+            answers[currentQuestionIndex] = { correct: allCorrect };
+        }
+
+        function renderRearrange(container, question) {
+            const sentenceDisplay = document.createElement('div');
+            sentenceDisplay.className = 'sentence-words';
+            sentenceDisplay.id = 'sentenceDisplay';
+
+            const wordOptions = document.createElement('div');
+            wordOptions.className = 'word-options';
+            wordOptions.id = 'wordOptions';
+
+            const shuffled = [...question.words].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach(word => {
+                const chip = document.createElement('div');
+                chip.className = 'word-chip';
+                chip.textContent = word;
+                chip.draggable = true;
+                chip.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text', word);
+                });
+                wordOptions.appendChild(chip);
+            });
+
+            sentenceDisplay.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+            });
+
+            sentenceDisplay.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const word = e.dataTransfer.getData('text');
+                const wordSpan = document.createElement('div');
+                wordSpan.className = 'word-chip';
+                wordSpan.textContent = word;
+                wordSpan.draggable = true;
+                wordSpan.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text', word);
+                });
+                sentenceDisplay.appendChild(wordSpan);
+            });
+
+            container.appendChild(sentenceDisplay);
+            container.appendChild(wordOptions);
+
+            const btnGroup = document.createElement('div');
+            btnGroup.className = 'button-group';
+
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'btn-check';
+            checkBtn.textContent = 'Check Answer';
+            checkBtn.addEventListener('click', () => checkRearrange(question));
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn-primary';
+            nextBtn.textContent = 'Next';
+            nextBtn.style.display = 'none';
+            nextBtn.id = `nextBtn-${currentQuestionIndex}`;
+            nextBtn.addEventListener('click', () => goToNextQuestion());
+
+            btnGroup.appendChild(checkBtn);
+            btnGroup.appendChild(nextBtn);
+            container.appendChild(btnGroup);
+        }
+
+        function checkRearrange(question) {
+            const sentenceDisplay = document.getElementById('sentenceDisplay');
+            const userOrder = Array.from(sentenceDisplay.querySelectorAll('.word-chip')).map(el => el.textContent);
+            const isCorrect = JSON.stringify(userOrder) === JSON.stringify(question.correctOrder);
+
+            sentenceDisplay.style.pointerEvents = 'none';
+            document.getElementById('wordOptions').style.pointerEvents = 'none';
+
+            const feedback = document.createElement('div');
+            feedback.className = `feedback show ${isCorrect ? 'correct' : 'incorrect'}`;
+
+            const title = document.createElement('div');
+            title.className = 'feedback-title';
+            title.textContent = isCorrect ? '✓ Correct order!' : '✗ Wrong order';
+
+            if (!isCorrect) {
+                const correctText = document.createElement('div');
+                correctText.style.marginBottom = 'var(--spacing-sm)';
+                correctText.innerHTML = `<strong>Correct order:</strong> ${question.correctOrder.join(' ')}`;
+                feedback.appendChild(correctText);
+            }
+
+            const explanation = document.createElement('div');
+            explanation.className = 'feedback-explanation';
+            explanation.innerHTML = `<strong>Explanation:</strong> ${question.explanation}`;
+
+            feedback.appendChild(title);
+            feedback.appendChild(explanation);
+
+            const checkBtn = document.querySelector('.btn-check');
+            checkBtn.style.display = 'none';
+            const nextBtn = document.getElementById(`nextBtn-${currentQuestionIndex}`);
+            nextBtn.style.display = 'block';
+
+            const buttonGroup = document.querySelector('.button-group');
+            buttonGroup.appendChild(feedback);
+
+            answers[currentQuestionIndex] = { order: userOrder, correct: isCorrect };
+        }
+
+        function goToNextQuestion() {
+            currentQuestionIndex++;
+            renderQuestion();
+        }
+
+        function showResults() {
+            const contentContainer = document.getElementById('practiceContent');
+            contentContainer.innerHTML = '';
+
+            let correctCount = 0;
+            Object.values(answers).forEach(answer => {
+                if (answer.correct) correctCount++;
+            });
+
+            const percentage = Math.round((correctCount / currentTopicQuestions.length) * 100);
+
+            const resultsContainer = document.createElement('div');
+            resultsContainer.className = 'results-container';
+
+            const score = document.createElement('div');
+            score.className = 'results-score';
+            score.textContent = `${correctCount}/${currentTopicQuestions.length}`;
+
+            const message = document.createElement('div');
+            message.className = 'results-message';
+            if (percentage === 100) {
+                message.textContent = '🎉 Perfect! Excellent work!';
+            } else if (percentage >= 80) {
+                message.textContent = '🌟 Great job!';
+            } else if (percentage >= 60) {
+                message.textContent = '👍 Good effort! Keep practicing!';
+            } else {
+                message.textContent = '💪 Keep learning! Review the concepts and try again!';
+            }
+
+            const details = document.createElement('div');
+            details.className = 'results-details';
+            details.innerHTML = `
+                <p><strong>Score: ${percentage}%</strong></p>
+                <p>You got ${correctCount} out of ${currentTopicQuestions.length} questions correct.</p>
+                <p>Review the study materials and practice again to improve!</p>
+            `;
+
+            const restartBtn = document.createElement('button');
+            restartBtn.className = 'btn-primary';
+            restartBtn.textContent = 'Try Again';
+            restartBtn.addEventListener('click', () => resetPractice());
+
+            resultsContainer.appendChild(score);
+            resultsContainer.appendChild(message);
+            resultsContainer.appendChild(details);
+            resultsContainer.appendChild(restartBtn);
+
+            contentContainer.appendChild(resultsContainer);
+
+            // Update progress to 100%
+            document.getElementById('progressFill').style.width = '100%';
+            document.getElementById('progressText').textContent = `Completed: ${percentage}%`;
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
